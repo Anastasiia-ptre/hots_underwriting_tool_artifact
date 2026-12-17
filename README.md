@@ -1,7 +1,7 @@
 # HOTs Underwriting Tool — Artifact
 
 Design/prototype artifact for the HOTs (Energy Efficiency) Underwriting Tool.
-`index.html` is a single-file frontend that can run two ways:
+`HOTs_Underwriting_Tool.html` is a single-file frontend that can run two ways:
 
 - **Standalone / design mode** — opened directly (or published as a claude.ai
   artifact) with no backend. All calculations shown are either static sample
@@ -18,7 +18,7 @@ The server code lives next to this repo, in the working HOTs app folder:
 D:\Work\PTRE\!HOTs model\2026.11 HOTS Artifact\HOTs_Local_App\
 ```
 
-It serves this same `index.html` plus a small JSON API backed by
+It serves this same file (there, named `index.html`) plus a small JSON API backed by
 `peachtree.hots_api` / `peachtree.hots_model`, both from one
 `127.0.0.1` origin (no CORS issues).
 
@@ -60,9 +60,9 @@ Close the server window to stop it. Logs print to that window and to
 Changes to the underwriting logic happen on the server side first —
 `C:\PTRE\server\peachtree\hots_model` (Python, branch
 `feat/hots-parity-tests`) — so the real calculations stay correct. The
-matching UI/behavior change is then made to `index.html` here, and this
+matching UI/behavior change is then made to `HOTs_Underwriting_Tool.html` here, and this
 repo is kept in sync as the shared artifact.
 
 PRD and specification documents for this tool will live at the root of
-this repo alongside `index.html` (see the reference layout in
+this repo alongside `HOTs_Underwriting_Tool.html` (see the reference layout in
 `dmitryptre/power_tool_artifact`), once that work starts.
