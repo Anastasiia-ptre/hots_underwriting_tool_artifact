@@ -1,0 +1,6 @@
+old/
+.obsidian/
+V01/
+_*.html
+_*.log
+__pycache__/
