@@ -1,15 +1,16 @@
 # HOTs Underwriting Tool — Artifact
 
 Design/prototype frontend for the HOTs (Energy Efficiency) Underwriting Tool,
-plus the local server that lets it run against the real Python financial
-engine instead of sample data.
+plus the local engine server that lets it run against the real Python
+financial engine instead of sample data.
 
 ## Why there are two separate pieces
 
 This project is deliberately split into two independent things: **the
-artifact** (one HTML file) and **the server** (a small local Python/Flask
-app). They are not two versions of the same thing — they exist for
-different reasons and are meant to stay separate:
+artifact** (one HTML file) and **the local engine server** (a small local
+Python/Flask app — not to be confused with the actual `peachtree`
+production server). They are not two versions of the same thing — they
+exist for different reasons and are meant to stay separate:
 
 - **The artifact has to work with no backend at all.** It is the thing we
   share with colleagues (business reviewers, Finance, other teams) to look
@@ -25,12 +26,12 @@ different reasons and are meant to stay separate:
   the artifact is not allowed to invent or recompute financial results on
   its own. So anything that needs a *real* number has to go through that
   engine, which means it needs a backend process to call into it — hence
-  the server.
+  the local engine server.
 
-In short: the artifact is the shareable, backend-free UI; the server is
-the thin local bridge that lets that same UI show genuine engine output
-during development and testing, without touching production
-infrastructure (no database, no BigQuery, no writes anywhere).
+In short: the artifact is the shareable, backend-free UI; the local
+engine server is the thin local bridge that lets that same UI show
+genuine engine output during development and testing, without touching
+production infrastructure (no database, no BigQuery, no writes anywhere).
 
 ## The artifact — `HOTs_Underwriting_Tool.html`
 
@@ -51,17 +52,17 @@ Underwriting Tool UI:
     static sample data or session-local "draft" input values the user can
     edit for discussion purposes; these never feed into a real
     calculation. The UI says so explicitly wherever this applies.
-  - *Live mode* — when the local server (below) is running, the tool can
-    load a real site from `SiteDB_Test_Extract` and run the real engine,
-    showing genuine computed output instead of sample data.
+  - *Live mode* — when the local engine server (below) is running, the
+    tool can load a real site from `SiteDB_Test_Extract` and run the real
+    engine, showing genuine computed output instead of sample data.
 - **Saved Results** — a lightweight CFO-review workflow (save a scenario,
   request changes, approve) persisted in `localStorage`, independent of
-  the server.
+  the local engine server.
 
 The file can be opened directly, served by any static file host, or
-published as a claude.ai artifact — all without the server.
+published as a claude.ai artifact — all without the local engine server.
 
-## The server — `HOTs_Local_App/`
+## The local engine server — `HOTs_Local_App/`
 
 A small local Flask app (`hots_local_server.py`) whose only job is to
 expose the real engine to the artifact over HTTP, so the two can run
@@ -79,7 +80,7 @@ side by side on `127.0.0.1` with no CORS issues:
   computes and returns JSON for that one request.
 - Reads site and global-assumption data fresh from the CSVs in
   `SiteDB_Test_Extract/` on every request — nothing is cached in the
-  server process or embedded in the HTML.
+  local engine server's process or embedded in the HTML.
 - `readiness_service.py` holds the "is this site ready to model" checks
   used by the Data & Calculation Audit tab.
 
@@ -92,8 +93,8 @@ anywhere and is not part of the production `peachtree` Flask app.
 HOTs_Underwriting_Tool.html   the shared artifact (design + live mode)
 HOTs_Local_App/
   index.html                 same file as above, served by the local engine
-  hots_local_server.py        local Flask server (JSON API + static file)
-  readiness_service.py        readiness/audit checks used by the server
+  hots_local_server.py        local engine server (JSON API + static file)
+  readiness_service.py        readiness/audit checks used by the local engine server
   Start_HOTs.bat              one-click start (Windows)
   fixtures/                   sample data (e.g. saved results)
   Financial_Model_*           EE financial model field mapping / audit notes
@@ -112,13 +113,15 @@ share the CSVs outside it without checking first.
 
 **Prerequisites:**
 
-1. **The `peachtree` server repo**, checked out at `C:\PTRE\server`
-   (branch `feat/hots-parity-tests`). The local server imports
-   `peachtree.hots_model` straight from there by file path — it does not
-   need to be installed as a package, just present at that location.
+1. **The `peachtree` production server repo**, checked out at
+   `C:\PTRE\server` (branch `feat/hots-parity-tests`). The local engine
+   server imports `peachtree.hots_model` straight from there by file
+   path — it does not need to be installed as a package, just present at
+   that location.
 2. **Python 3.12**, with these packages installed (either in that repo's
-   own Poetry virtualenv, or in a plain environment — the local server
-   does not need the rest of `peachtree`'s dependencies, just these):
+   own Poetry virtualenv, or in a plain environment — the local engine
+   server does not need the rest of `peachtree`'s dependencies, just
+   these):
 
    ```
    pip install flask flask-cors simplejson pandas numpy numpy-financial scipy openpyxl reportlab
@@ -128,7 +131,8 @@ share the CSVs outside it without checking first.
    `reportlab` is used by the PDF export routes.)
 3. **This repo**, cloned anywhere — `HOTs_Local_App/` and
    `SiteDB_Test_Extract/` must stay siblings (next to each other), since
-   the server locates the data folder relative to its own location.
+   the local engine server locates the data folder relative to its own
+   location.
 
 **Start it (Windows, one click):**
 
@@ -137,9 +141,9 @@ cd <repo>\HOTs_Local_App
 Start_HOTs.bat
 ```
 
-This starts the server on port `5057` in its own window and opens
-`http://127.0.0.1:5057/` in the browser automatically. Close that window
-to stop the server.
+This starts the local engine server on port `5057` in its own window and
+opens `http://127.0.0.1:5057/` in the browser automatically. Close that
+window to stop it.
 
 **Equivalent manual start (any port):**
 
@@ -148,20 +152,22 @@ cd <repo>\HOTs_Local_App
 python hots_local_server.py 5057
 ```
 
-**Using it without the server:** just open `HOTs_Underwriting_Tool.html`
-directly in a browser (or its published claude.ai artifact link) —
-everything works except Live mode, which needs the server running.
+**Using it without the local engine server:** just open
+`HOTs_Underwriting_Tool.html` directly in a browser (or its published
+claude.ai artifact link) — everything works except Live mode, which needs
+the local engine server running.
 
 **Keeping `HOTs_Underwriting_Tool.html` and `HOTs_Local_App/index.html` in
 sync**: these are the same file in two places (repo root for sharing, and
-inside `HOTs_Local_App` because the server hardcodes that filename). When
-one changes, copy it over the other before committing.
+inside `HOTs_Local_App` because the local engine server hardcodes that
+filename). When one changes, copy it over the other before committing.
 
 ## Workflow going forward
 
-Changes to the underwriting logic happen on the server side first —
-`C:\PTRE\server\peachtree\hots_model` (Python, branch
-`feat/hots-parity-tests`) — so the real calculations stay correct. The
+Changes to the underwriting logic happen in the Python engine first —
+`C:\PTRE\server\peachtree\hots_model` (branch `feat/hots-parity-tests`,
+in the `peachtree` production server repo) — so the real calculations
+stay correct. The
 matching UI/behavior change is then made to `HOTs_Underwriting_Tool.html`
 here, and this repo is kept in sync as the shared artifact.
 
