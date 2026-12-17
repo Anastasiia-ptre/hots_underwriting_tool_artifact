@@ -10,17 +10,33 @@ Design/prototype artifact for the HOTs (Energy Efficiency) Underwriting Tool.
   the real, unmodified `peachtree.hots_model` EE engine. Loading a live site
   runs the actual Python financial model and shows its real output.
 
+## Repository layout
+
+```
+HOTs_Underwriting_Tool.html   the shared artifact (design + live mode)
+HOTs_Local_App/
+  index.html                 same file as above, served by the local engine
+  hots_local_server.py        local Flask server (JSON API + static file)
+  readiness_service.py
+  Start_HOTs.bat              one-click start (Windows)
+  fixtures/                   sample data (e.g. saved results)
+  Financial_Model_*           EE financial model field mapping / audit notes
+SiteDB_Test_Extract/
+  sitedb_extract_ee_usable.csv  site data used by the local engine
+  global_inputs_extract.csv     global assumptions used by the local engine
+  sitedb_extract_all_sites.csv
+```
+
+`SiteDB_Test_Extract` is a real Salesforce data extract (site/customer
+names, addresses, areas) kept only because the local engine needs it to
+run live calculations. This repo is private — do not make it public or
+share the CSVs outside it without checking first.
+
 ## Running the local engine server (live mode)
 
-The server code lives next to this repo, in the working HOTs app folder:
-
-```
-D:\Work\PTRE\!HOTs model\2026.11 HOTS Artifact\HOTs_Local_App\
-```
-
-It serves this same file (there, named `index.html`) plus a small JSON API backed by
-`peachtree.hots_api` / `peachtree.hots_model`, both from one
-`127.0.0.1` origin (no CORS issues).
+`HOTs_Local_App/hots_local_server.py` serves `HOTs_Local_App/index.html`
+plus a small JSON API backed by `peachtree.hots_api` / `peachtree.hots_model`,
+both from one `127.0.0.1` origin (no CORS issues).
 
 **Prerequisites:**
 - The `peachtree` server repo checked out at `C:\PTRE\server` (branch
@@ -28,17 +44,17 @@ It serves this same file (there, named `index.html`) plus a small JSON API backe
   self-contained `peachtree.hots_model` package from there — it does **not**
   run the full Flask app, does not touch the database/BigQuery, and never
   writes or pushes results anywhere.
-- Site/global-assumption data as local CSVs, read fresh on every request,
-  in the sibling folder:
-  `D:\Work\PTRE\!HOTs model\2026.11 HOTS Artifact\SiteDB_Test_Extract\`
-  (`sitedb_extract_ee_usable.csv`, `global_inputs_extract.csv`).
 - Python 3.12 with `flask`, `flask-cors`, `pandas`, `simplejson`,
   `openpyxl` installed.
+
+Site/global-assumption data is read fresh from the CSVs in
+`SiteDB_Test_Extract/` (sibling of `HOTs_Local_App/`) on every request —
+nothing is cached or embedded in the HTML.
 
 **Start it:**
 
 ```
-cd "D:\Work\PTRE\!HOTs model\2026.11 HOTS Artifact\HOTs_Local_App"
+cd <repo>\HOTs_Local_App
 Start_HOTs.bat
 ```
 
@@ -48,12 +64,16 @@ This starts the server on port `5057` in its own window and opens
 Equivalent manual start (any port):
 
 ```
-cd "D:\Work\PTRE\!HOTs model\2026.11 HOTS Artifact\HOTs_Local_App"
+cd <repo>\HOTs_Local_App
 python hots_local_server.py 5057
 ```
 
-Close the server window to stop it. Logs print to that window and to
-`server.log` in the same folder.
+Close the server window to stop it.
+
+**Keeping `HOTs_Underwriting_Tool.html` and `HOTs_Local_App/index.html` in
+sync**: these are the same file in two places (repo root for sharing, and
+inside `HOTs_Local_App` because the server hardcodes that filename). When
+one changes, copy it over the other before committing.
 
 ## Workflow going forward
 

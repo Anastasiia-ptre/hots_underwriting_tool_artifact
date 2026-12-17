@@ -3,4 +3,6 @@ old/
 V01/
 _*.html
 _*.log
+_*.txt
+*.log
 __pycache__/

@@ -1,0 +1,76 @@
+Category,Parameter,API Name,Input Value
+Site Parameters,Averaging Period for Savings,Averaging_Period_For_Svngs,2
+Site Parameters,Savings Calculation Method,Savings_Calculation_Method,2
+Solar,Solar Demand Reduction (%),Solar_Demand_Reduction_Pct,0.1
+Solar,Discount Offered (%),Discount_Offered_Pct,0
+Solar,Non-bypassable Charge ($/kWh),Solar_No_By_Passable_Charge_Usd_Per_Kwh,0.025
+Solar,Annual Degradation Factor (%),Solar_Annual_Degradation_Factor_Pct,0.005
+Solar,Solar Asset Life (yrs),Solar_Asset_Life_Yr,36
+Solar,SREC Term (yrs),Srec_Term_Yrs,
+Solar,"Solar Bonus Depreciation (Yr1, %)",Solar_Bonus_Depreciation_Yr1_Pct,0.6
+Solar,Depreciation Benefit Enabled,Depr_Benefit_Active,1
+Solar,Include Depreciation in Variable Fees,Depr_Benefit_In_Var_Fees_Active,1
+Solar,"PTRE Share of Savings (Solar, %)",Solar_Ptre_Svngs_Pct,
+Solar,O&M Cost Escalator (%),Solar_O_M_Escalator_Pct,0.02
+Solar,Inverter Replacement Cost ($/kW),Solar_Inverter_Replacement_Usd_Per_Kw,0.2
+Solar,Inverter Replacement (yrs),Solar_Inverter_Replacement_Yr,12
+Solar,Inverter Deflation per Year (%),Solar_Inverter_Deflation_Per_Yr_Pct,0.02
+Solar,Project Leverage Enabled,Solar_Project_Leverage_Active,1
+Solar,Advance Rate (%),Solar_Advance_Rate_Pct,0.7
+Solar,Interest Rate (%),Solar_Interest_Rate_Pct,0.06
+Solar,Amortization Period (yrs),Solar_Amortization_Period_Yr,20
+Solar,Income Tax Rate (%),Solar_Income_Tax_Rate_Pct,0.3281
+Solar,Debt Sizing Discount Rate (%),Solar_Debt_Sizing_Discount_Rate_Pct,0.07
+Solar,Tax Equity Enabled,Tax_Equity_Active,1
+Solar,FMV Multiplier,Solar_FMV_Multiplier,1
+Solar,ITC Rate for Depreciation Benefit (%),Solar_Itc_Depr_Tax_Ben_Rate_Pct,0.3
+,IRR period (yrs),Solar_Irr_Period_Yr,10
+Storage,Storage Asset Life (yrs),ST_Asset_Life_Yr,35
+Storage,"Storage Bonus Depreciation (Yr1, %)",ST_Bonus_Depreciation_Yr1_Pct,
+Storage,"PTRE Share of Savings (Storage, %)",ST_Ptre_Svngs_Pct,
+Storage,Storage EPC Cost ($/kWh),ST_Epc_Usd_Per_Kwh_Yr1,
+Storage,Storage O&M Cost ($/W),ST_O_M_Costs_Usd_Per_W_Yr0,0
+Storage,O&M Cost Escalator (%),ST_O_M_Escalator_Pct,0.02
+Storage,FMV Multiplier,ST_FMV_Multiplier,1
+Storage,ITC Rate (%),ST_Itc_Rate_Pct,0.4
+Storage,ITC Rate for Depreciation Benefit (%),ST_Itc_Depr_Tax_Ben_Rate_Pct,0.3
+Storage,Discount (%),ST_Discount_Pct,1
+Storage,Advance Rate (%),ST_Advance_Rate_Pct,0
+Storage,Interest Rate (%),ST_Interest_Rate_Pct,0.06
+Storage,Amortization Period (yrs),ST_Amortization_Period_Yr,20
+Storage,Debt Sizing Discount Rate (%),ST_Debt_Sizing_Discount_Rate_Pct,0.07
+Energy Efficiency,Recurring Rebate ($),Ee_Recurring_Rebate_Usd,0
+Energy Efficiency,"Federal Rebate ($/sqft, $)",Ee_Federal_Rebate_Per_Sqf_Usd_Yr1,1.05
+Energy Efficiency,Rebate Scenario Enabled,Ee_NCash_Rebate_Active,0
+Energy Efficiency,EE Cash Rebate Enabled,Ee_Cash_Rebate_Active,1
+Energy Efficiency,Annual Degradation after System Life (%),Ee_Annual_Degradation_Aft_Lt,1
+Energy Efficiency,System Life (yrs),Ee_System_Life_Yr,15
+Energy Efficiency,ITC Enabled (EE),Ee_Itc_Active,0
+Energy Efficiency,Customer Period (yrs),Ee_Period_Customer_Yr,10
+Energy Efficiency,Kode Labs Growth (%),Ee_Kode_Labs_Costs_Growth_Pct,0.03
+Energy Efficiency,Hosting Costs Growth (%),Ee_Hosting_Costs_Growth_Pct,0.03
+Energy Efficiency,O&M Labor Cost Growth (%),Ee_O_M_Labor_Cost_Growth_Pct,0.03
+Energy Efficiency,Property Tax Growth (%),Ee_Property_Tax_Growth_Pct,0.1
+Energy Efficiency,Total PTRE O&M per Thermostat (hrs/yr),Ee_Total_O_M_Ptre_Per_Thermostat_Hrs_Yr,0.5
+Energy Efficiency,"Labor Cost ($/hour, $)",Ee_Labor_Cost_Usd_Per_Hr,100
+Energy Efficiency,Hosting Cost ($),Ee_Hosting_Usd,50
+Energy Efficiency,"Property Tax (HW cost * millage rate, %)",Ee_Property_Tax_Hw_Pct,0.01
+Energy Efficiency,"Sales / Franchise Tax (state-spec, %)",Ee_Sales_Franchise_Tax_Pct,0
+Energy Efficiency,Kode Labs Cost per Point per Year ($/yr),Ee_Kode_Labs_Cost_Per_Point_Usd_Per_Yr,1.7
+Energy Efficiency,Points per Thermostat,Ee_Points_Per_Thermostat,20
+Energy Efficiency,O&M Escalation (%),Ee_O_M_Escalation_Pct,0.03
+Energy Efficiency,Growth Assumptions,Ee_Growth_Assumptions_Source,1
+Energy Efficiency,O&M % project cost (%),Ee_O_M_Fee_Capex_Pct,0.1
+Energy Efficiency,O&M Markup To Cost (%),Ee_O_M_Markup_To_Cost_Pct,0.5
+Energy Efficiency,O&M Markup Enabled,Ee_O_M_Markup_Active,1
+Energy Efficiency,O&M Markup Type,Ee_O_M_Markup_Type,1
+Energy Efficiency,Depreciation Benefit Life (yrs),Ee_Depr_Life_Yr,7
+Energy Efficiency,Salvage Value (%),Ee_Salvage_Value_Pct,0.2
+Energy Efficiency,EE Tax Enabled,Ee_Tax_Active,0
+Energy Efficiency,Customer Discount Rate (%),Ee_Discount_Rate_Customer_Pct,0.08
+Energy Efficiency,PTRE Discount Rate (%),Ee_Discount_Rate_Ptre_Pct,0.1
+Energy Efficiency,EE Development Fee Approach,Ee_Devfee_Appr,1
+Energy Efficiency,EE Income Tax Rate (%),Ee_Income_Tax_Rate_Pct,0.2
+Storage,Storage Annual Degradation Factor (%),ST_Annual_Degradation_Factor_Pct,0.009125000000000001
+Solar,Solar Development Fee Approach,Solar_Devfee_Appr,2
+Storage,Storage Development Fee Approach,ST_Devfee_Appr,2
