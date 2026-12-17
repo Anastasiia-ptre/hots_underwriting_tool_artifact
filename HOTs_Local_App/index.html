@@ -1611,17 +1611,7 @@ window.savedGoWorkspace=function(v){savedView=null;go(v);};
 
 })();
 
-const __topHeaderNode=document.querySelector('header.top');
-const __preMoveRender=render;
-render=function(){
-  try{__preMoveRender();}catch(e){console.error('render layer failed:',e);}
-  try{
-    var pageEl=document.getElementById('page');
-    var h1=pageEl&&pageEl.querySelector('.heading h1');
-    var pt=document.getElementById('pagetitle');
-    if(pt)pt.textContent=h1?h1.textContent:'';
-  }catch(e){}
-};
+const __topHeaderNode=document.querySelector('header.top');const __preMoveRender=render;render=function(){try{__preMoveRender();}catch(e){console.error('render layer failed:',e);}try{var pageEl=document.getElementById('page');var h1=pageEl&&pageEl.querySelector('.heading h1');var pt=document.getElementById('pagetitle');if(pt)pt.textContent=h1?h1.textContent:'';}catch(e){}};
 try{render();}catch(e){console.error("render layer failed:",e);}
 
 </script></body></html>
