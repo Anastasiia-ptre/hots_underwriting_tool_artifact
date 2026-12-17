@@ -2,6 +2,8 @@
   "source": "Manually composed synthetic example - not derived from Python or real client data",
   "label": "Sample data - not a live calculation. Persistence, approval workflow and Salesforce write-back do not exist in the Python backend yet (Discovery/Open_Decisions.md).",
   "results": [
+  ],
+  "results_disabled": [
     {
       "id": "SR-1001",
       "site_id": "DEMO-A",
