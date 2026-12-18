@@ -1,13 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HOTs | Python-first Design Reference v1.1</title><style>
-:root{--navy:#1c2b3d;--brand:#427086;--ink:#18212f;--muted:#6b7280;--navtext:#374151;--faint:#9ca3af;--line:#e1e6ea;--canvas:#f8fafb;--surface:#fff;--warn:#9a6700}*{box-sizing:border-box}body{margin:0;background:var(--canvas);font:14px/1.45 Inter,Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:9px 13px;font-weight:500;font-size:14.5px}button:hover{border-color:var(--brand)}button:focus-visible{outline:3px solid #8ca9c7}button:disabled{opacity:.55;cursor:not-allowed}button.primary{background:var(--brand);border-color:var(--brand);color:white}.shell{display:flex;flex-direction:column;height:100vh;overflow:hidden}.globalbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:4px;flex:none}.globalbrand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--ink);background:#f1f4f7;border-radius:8px;padding:6px 12px 6px 6px;margin-right:14px}.globalbrand .mark{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--brand)}.globalbrand .chev{color:var(--muted);font-size:9px;margin-left:2px}.globalnav{display:flex;align-items:center;gap:2px;overflow:auto}.globalnav span{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:7px;font-size:15px;font-weight:500;color:var(--navtext)}.globalnav span svg{color:#4b5563}.shellgrid{display:grid;grid-template-columns:258px minmax(0,1fr);flex:1;min-height:0;overflow:hidden}.sidebar{background:#fff;border-right:1px solid var(--line);color:var(--ink);padding:18px 12px;height:100%;overflow:auto}main{display:flex;flex-direction:column;height:100%;overflow-y:auto}.logo{font-size:30px;font-weight:800;letter-spacing:-1.2px;color:#fff;margin:0 8px}.logo small{display:block;font-size:10px;letter-spacing:2px;color:#b8c8da;margin:2px 0 24px}.navtitle{font-size:11px;font-weight:600;letter-spacing:.8px;margin:6px 12px 8px;color:var(--faint)}.nav{display:flex;gap:10px;align-items:center;width:100%;padding:10px 10px;background:transparent;color:var(--navtext);text-align:left;border:0;border-radius:8px;font-size:15px;font-weight:500}.nav:hover{background:#f4f6f8;border-color:transparent}.nav.active{background:#edf1f4;color:var(--brand);font-weight:500}.nav .num{display:flex;align-items:center;justify-content:center;width:19px;flex:none;color:#4b5563}.nav .num svg{width:18px;height:18px}.nav.active .num{color:var(--brand)}.nav.disabled{opacity:.42;cursor:default}.sidefoot{position:absolute;bottom:24px;left:25px;font-size:11px;color:var(--muted)}.top{height:auto;background:transparent;border-bottom:0;display:flex;align-items:center;padding:0 26px 16px;gap:15px}.top strong{font-size:12.5px;font-weight:500;color:var(--muted)}.top small{display:block;color:var(--muted);font-size:11px}.top .context{display:none}.top small{display:none}.shellgrid{grid-template-columns:minmax(0,1fr)!important}.sidebar{display:none!important}
-.hotstopbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;padding:14px 26px 10px;border-bottom:1px solid var(--line);background:#fff}
+:root{--navy:#1c2b3d;--brand:#427086;--ink:#18212f;--muted:#6b7280;--navtext:#374151;--faint:#9ca3af;--line:#e1e6ea;--canvas:#f8fafb;--surface:#fff;--warn:#9a6700}*{box-sizing:border-box}body{margin:0;background:var(--canvas);font:14px/1.45 Inter,Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:9px 13px;font-weight:500;font-size:14.5px}button:hover{border-color:var(--brand)}button:focus-visible{outline:3px solid #8ca9c7}button:disabled{opacity:.55;cursor:not-allowed}button.primary{background:var(--brand);border-color:var(--brand);color:white}.shell{display:flex;flex-direction:column;height:100vh;overflow:hidden}.globalbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:4px;flex:none}.globalbrand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--ink);background:#f1f4f7;border-radius:8px;padding:6px 12px 6px 6px;margin-right:14px}.globalbrand .mark{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--brand)}.globalbrand .chev{color:var(--muted);font-size:9px;margin-left:2px}.globalnav{display:flex;align-items:center;gap:2px;overflow:auto}.globalnav span{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:7px;font-size:15px;font-weight:500;color:var(--navtext)}.globalnav span svg{color:#4b5563}.shellgrid{display:grid;grid-template-columns:258px minmax(0,1fr);flex:1;min-height:0;overflow:hidden}.sidebar{background:#fff;border-right:1px solid var(--line);color:var(--ink);padding:18px 12px;height:100%;overflow:auto}main{display:flex;flex-direction:column;height:100%;overflow-y:auto}.logo{font-size:30px;font-weight:800;letter-spacing:-1.2px;color:#fff;margin:0 8px}.logo small{display:block;font-size:10px;letter-spacing:2px;color:#b8c8da;margin:2px 0 24px}.navtitle{font-size:11px;font-weight:600;letter-spacing:.8px;margin:6px 12px 8px;color:var(--faint)}.nav{display:flex;gap:10px;align-items:center;width:100%;padding:10px 10px;background:transparent;color:var(--navtext);text-align:left;border:0;border-radius:8px;font-size:15px;font-weight:500}.nav:hover{background:#f4f6f8;border-color:transparent}.nav.active{background:#edf1f4;color:var(--brand);font-weight:500}.nav .num{display:flex;align-items:center;justify-content:center;width:19px;flex:none;color:#4b5563}.nav .num svg{width:18px;height:18px}.nav.active .num{color:var(--brand)}.nav.disabled{opacity:.42;cursor:default}.sidefoot{position:absolute;bottom:24px;left:25px;font-size:11px;color:var(--muted)}.top{height:auto;background:transparent;border-bottom:0;display:flex;align-items:center;padding:0 26px 16px;gap:15px}.top strong{font-size:12.5px;font-weight:500;color:var(--muted)}.top small{display:block;color:var(--muted);font-size:11px}.top .context{display:none}.top small{display:none}.hotstopbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;padding:14px 26px 10px;border-bottom:1px solid var(--line);background:#fff}
 .hotstopbar .fcap{display:flex;flex-direction:column;gap:4px;min-width:0}
 .hotstopbar .fcap>span{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.2px}
 .hotstopbar select,.hotstopbar input[type=search]{height:36px;border:1px solid var(--line);border-radius:7px;padding:0 10px;background:#fff;color:var(--ink);font:inherit;min-width:170px}
 .hotstopbar input[type=search]{min-width:220px}
 .hotstopbar .apitoggle{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap;align-self:center;margin-left:4px}
 .hotstopbar .apitoggle input{width:16px;height:16px;accent-color:var(--brand)}
-.hotsstepperbar{display:flex;align-items:center;overflow-x:auto;padding:10px 26px;border-bottom:1px solid var(--line);background:#fcfdfe}
+.hotsstepperbar{display:flex;align-items:center;overflow-x:auto;min-height:70px;padding:10px 26px;border-bottom:1px solid var(--line);background:#fcfdfe}
 .hotsstepperbar a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 8px;min-width:64px;text-decoration:none;color:var(--muted);font-size:11.5px;cursor:pointer;background:none;border:0;flex:none;line-height:1.2;text-align:center}
 .hotsstepperbar a:hover{color:var(--ink)}
 .hotsstepperbar a.on{color:var(--brand);font-weight:600}
@@ -5876,30 +5875,51 @@ function renderGlobalSitePicker(){
     '<label class="apitoggle"><input type="checkbox" '+(HOTS_SHOW_API?'checked':'')+' onchange="hotsToggleApiNames(this.checked)"> API names</label>'+
     (LIVE_CALC_PENDING?'<span class="apitoggle" style="color:var(--brand)">Calculating…</span>':'');
 }
-/* Horizontal numbered stepper, replacing the old left-sidebar step list, same
+/* Left sidebar: just the 3 top-level sections, same idea as the Bin Model
+   calculator's own sidebar (Bin / Intervals / History) - the step pages
+   themselves live in the top step rail below, not here. */
+var HOTS_RESULT_PAGES={summary:1,model:1,analytics:1,documents:1};
+function hotsSectionNow(){
+  if(typeof savedView!=='undefined'&&savedView)return 'saved';
+  if(typeof view!=='undefined'&&HOTS_RESULT_PAGES[view])return 'results';
+  return 'steps';
+}
+window.hotsGoSection=function(section){
+  if(section==='saved'){ if(typeof savedGo==='function')savedGo('library'); return; }
+  if(typeof savedView!=='undefined'&&savedView){ if(typeof savedExit==='function')savedExit(); }
+  go(section==='results'?'summary':'project');
+};
+function renderHotsSidebar(){
+  var el=document.getElementById('nav');
+  if(!el)return;
+  var sec=hotsSectionNow();
+  el.innerHTML=
+    '<button class="nav '+(sec==='steps'?'active':'')+'" onclick="hotsGoSection(\'steps\')"><span class="num">&#9889;</span>HOTs</button>'+
+    '<button class="nav '+(sec==='results'?'active':'')+'" onclick="hotsGoSection(\'results\')"><span class="num">&#8593;</span>Results</button>'+
+    '<button class="nav '+(sec==='saved'?'active':'')+'" onclick="hotsGoSection(\'saved\')"><span class="num">&#128337;</span>Saved Results</button>';
+}
+/* Horizontal numbered stepper: only the pages of the active section, same
    idea as the Bin Model calculator's own 1·2·3… step rail at the top of the page. */
 function renderHotsStepper(){
   var el=document.getElementById('hotsStepperBar');
   if(!el)return;
   if(typeof currentPages!=='function'){el.innerHTML='';return;}
-  var p=currentPages();
+  var sec=hotsSectionNow();
+  if(sec==='saved'){el.innerHTML='';return;}
+  var p=currentPages().filter(function(it){return !!HOTS_RESULT_PAGES[it[0]]===(sec==='results');});
   var h='';
-  var RESULT_PAGES={summary:1,model:1,analytics:1,documents:1};
   p.forEach(function(it,i){
     var id=it[0],label=it[2];
-    if(id==='summary')h+='<span class="ssep"></span>';
-    h+='<a class="'+(id===view?'on':'')+(RESULT_PAGES[id]?' res':'')+'" onclick="go(\''+id+'\')"><span class="sn">'+(RESULT_PAGES[id]?(it[1]||'•'):(i+1))+'</span>'+esc(label)+'</a>';
-    if(i<p.length-1&&!RESULT_PAGES[p[i+1]&&p[i+1][0]])h+='<span class="sline"></span>';
+    h+='<a class="'+(id===view?'on':'')+'" onclick="go(\''+id+'\')"><span class="sn">'+(sec==='results'?(it[1]||'•'):(i+1))+'</span>'+esc(label)+'</a>';
+    if(i<p.length-1)h+='<span class="sline"></span>';
   });
-  if(typeof savedGo==='function'){
-    h+='<span class="ssep"></span><a class="'+(typeof savedView!=='undefined'&&savedView?'on':'')+' res" onclick="savedGo(\'library\')"><span class="sn">&#128193;</span>Saved Results</a>';
-  }
   el.innerHTML=h;
 }
 var __preGlobalPickerRender=render;
-render=function(){__preGlobalPickerRender();try{renderGlobalSitePicker();}catch(e){console.error('site picker render failed:',e);}try{renderHotsStepper();}catch(e){console.error('stepper render failed:',e);}};
+render=function(){__preGlobalPickerRender();try{renderGlobalSitePicker();}catch(e){console.error('site picker render failed:',e);}try{renderHotsStepper();}catch(e){console.error('stepper render failed:',e);}try{renderHotsSidebar();}catch(e){console.error('sidebar render failed:',e);}};
 window.renderGlobalSitePicker=renderGlobalSitePicker;
 window.renderHotsStepper=renderHotsStepper;
+window.renderHotsSidebar=renderHotsSidebar;
 /* Pyodide-backed live engine: runs the real peachtree hots_model Python code
    in-browser (compute_ee + build_output_table), so changing an input genuinely
    recalculates Outputs, the same way the Bin Model calculator does. */
